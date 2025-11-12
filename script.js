@@ -153,7 +153,7 @@ function updateDashboard() {
 
   const highRiskCount = threats.filter((t) => t.risk === "High").length;
   riskLevelEl.textContent =
-    highRiskCount > 2 ? "Tinggi" : highRiskCount > 0 ? "Sedang" : "Rendah";
+    highRiskCount > 2 ? "High" : highRiskCount > 0 ? "Medium" : "Low";
   riskLevelEl.style.color =
     highRiskCount > 2
       ? riskColors.High
@@ -161,7 +161,7 @@ function updateDashboard() {
       ? riskColors.Medium
       : riskColors.Low;
 
-  systemStatusEl.textContent = highRiskCount > 0 ? "Peringatan" : "Aman";
+  systemStatusEl.textContent = highRiskCount > 0 ? "Warning" : "Safe";
   systemStatusEl.style.color = highRiskCount > 0 ? "#ffa500" : "#51cf66";
 
   // Update Log Table
